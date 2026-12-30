@@ -1,0 +1,25 @@
+server:
+  port: ${PULSE_PORT:8090}
+
+spring:
+  application:
+    name: competitor-pulse
+
+pulse:
+  storage:
+    # Must be outside the build output so data survives rebuilds. Post images are kept in "images" inside it.
+    dir: ${PULSE_STORAGE_DIR:${user.home}/.competitor-pulse}
+  initial-admin:
+    # Used only when there are no accounts. Without a password, one is generated and logged.
+    email: ${PULSE_ADMIN_EMAIL:admin@example.com}
+    password: ${PULSE_ADMIN_PASSWORD:}
+  monitor:
+    # 8 checks a day: every 2 hours from 6:00 to 20:00. "0 0 */3 * * *" spreads them over the whole day.
+    cron: ${PULSE_CRON:0 0 6-20/2 * * *}
+    zone: ${PULSE_ZONE:Europe/Prague}
+  apify:
+    # From https://console.apify.com/settings/integrations. Nothing is checked without it.
+    token: ${APIFY_TOKEN:}
+    base-url: https://api.apify.com
+    # The most one Facebook or Instagram run may cost, in USD.
+    max-charge-per-run: ${PULSE_MAX_CHARGE_PER_RUN:1.00}

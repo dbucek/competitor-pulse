@@ -1,0 +1,56 @@
+.pulse-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  width: 100%;
+  padding: 0.5rem 1rem;
+}
+.pulse-header nav { display: flex; gap: 1rem; margin-right: auto; }
+.pulse-header nav a { color: var(--lumo-secondary-text-color); text-decoration: none; padding: 0.25rem 0; }
+.pulse-header nav a[highlight] {
+  color: var(--lumo-primary-text-color);
+  box-shadow: 0 2px 0 var(--lumo-primary-color);
+}
+.pulse-brand { font-weight: 700; }
+.pulse-user, .pulse-muted { color: var(--lumo-secondary-text-color); font-size: var(--lumo-font-size-s); }
+.pulse-error { color: var(--lumo-error-text-color); font-size: var(--lumo-font-size-s); }
+
+.pulse-page { max-width: 720px; margin: 0 auto; padding: 1rem; box-sizing: border-box; }
+.pulse-title { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.pulse-title h2 { margin: 0 auto 0 0; }
+.pulse-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+
+.pulse-card {
+  border: 1px solid var(--lumo-contrast-10pct);
+  border-radius: var(--lumo-border-radius-l);
+  padding: 1rem;
+  margin: 0.75rem 0;
+}
+.pulse-card.pulse-read .pulse-text, .pulse-card.pulse-read img { opacity: 0.5; }
+.pulse-card-head, .pulse-card-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
+.pulse-name { font-weight: 600; }
+.pulse-right { margin-left: auto; }
+.pulse-text { white-space: pre-line; overflow-wrap: anywhere; margin: 0.75rem 0; }
+.pulse-card img {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  margin: 0.75rem 0;
+  border-radius: var(--lumo-border-radius-m);
+}
+.pulse-card-foot > a { margin-left: auto; }
+
+.pulse-badge {
+  font-size: var(--lumo-font-size-xs);
+  padding: 0.1rem 0.5rem;
+  border-radius: 1rem;
+  color: #fff;
+}
+.pulse-facebook { background: #1464d2; }
+.pulse-instagram { background: #b8327a; }
+.pulse-website { background: #4a5a6a; }
+
+.pulse-source { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin-top: 0.5rem; }
+.pulse-source a { overflow-wrap: anywhere; }
+.pulse-form { display: flex; flex-direction: column; width: min(480px, 80vw); }

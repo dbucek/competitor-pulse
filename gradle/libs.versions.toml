@@ -1,0 +1,14 @@
+# The same versions as Contiplano.
+[versions]
+spring-boot = "4.1.2"
+vaadin = "25.3.5"
+eclipsestore = "4.3.0"
+
+[libraries]
+spring-boot-bom = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
+vaadin-bom = { module = "com.vaadin:vaadin-bom", version.ref = "vaadin" }
+eclipsestore-storage-embedded = { module = "org.eclipse.store:storage-embedded", version.ref = "eclipsestore" }
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+vaadin = { id = "com.vaadin", version.ref = "vaadin" }
