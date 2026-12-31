@@ -1,11 +1,13 @@
 package com.competitorpulse.view;
 
+import com.competitorpulse.apify.ApifyClient;
 import com.competitorpulse.model.Competitor;
 import com.competitorpulse.model.Platform;
 import com.competitorpulse.model.Post;
 import com.competitorpulse.security.CurrentUser;
 import com.competitorpulse.service.CompetitorService;
 import com.competitorpulse.service.FeedService;
+import com.competitorpulse.service.MonitorService;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.html.Anchor;
@@ -38,7 +40,8 @@ public class FeedView extends Div {
     private List<Post> posts = List.of();
     private int shown;
 
-    public FeedView(FeedService feed, CompetitorService competitors, CurrentUser currentUser, Ui ui) {
+    public FeedView(FeedService feed, CompetitorService competitors, MonitorService monitor, ApifyClient apify,
+                    CurrentUser currentUser, Ui ui) {
         this.feed = feed;
         this.currentUser = currentUser;
         this.ui = ui;
@@ -57,7 +60,9 @@ public class FeedView extends Div {
         competitor.addValueChangeListener(change -> refresh());
         platform.addValueChangeListener(change -> refresh());
         more.addClickListener(click -> showMore());
-        Div filters = new Div(competitor, platform, unreadOnly);
+        CheckNowButton check = new CheckNowButton(monitor, apify, this::refresh);
+        check.addClassName("pulse-right");
+        Div filters = new Div(competitor, platform, unreadOnly, check);
         filters.addClassName("pulse-filters");
         add(filters, list, more);
         refresh();

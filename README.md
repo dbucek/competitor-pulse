@@ -3,7 +3,8 @@
 Watches what competitors publish on Facebook, Instagram and their websites, and shows it in one feed.
 
 - **Feed** – new posts, newest first. Ticking *Read* is shared: everybody sees who read it and when.
-- **Settings** – competitors and their links, the result of each link's last check, Apify usage, *Check now*.
+  *Check now* (also in Settings) looks for new posts right away.
+- **Settings** – competitors and their links, the result of each link's last check, Apify usage.
 - **Accounts** – everybody is an admin.
 
 ## Run

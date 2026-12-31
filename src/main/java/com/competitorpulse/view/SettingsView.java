@@ -6,7 +6,6 @@ import com.competitorpulse.model.Competitor;
 import com.competitorpulse.model.Source;
 import com.competitorpulse.service.CompetitorService;
 import com.competitorpulse.service.MonitorService;
-import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.dialog.Dialog;
@@ -16,7 +15,6 @@ import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.PageTitle;
@@ -32,24 +30,19 @@ import java.util.stream.Collectors;
 public class SettingsView extends Div {
 
     private final CompetitorService competitors;
-    private final MonitorService monitor;
     private final ApifyClient apify;
     private final Ui ui;
     private final Div list = new Div();
     private final Paragraph usage = new Paragraph();
-    private final Button check = new Button("Check now", click -> checkNow());
 
     public SettingsView(CompetitorService competitors, MonitorService monitor, ApifyClient apify, Ui ui) {
         this.competitors = competitors;
-        this.monitor = monitor;
         this.apify = apify;
         this.ui = ui;
         addClassName("pulse-page");
         Button add = new Button("Add competitor", click -> edit(null));
         add.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
-        check.setDisableOnClick(true);
-        check.setEnabled(apify.configured());
-        Div title = new Div(new H2("Competitors"), check, add);
+        Div title = new Div(new H2("Competitors"), new CheckNowButton(monitor, apify, this::refresh), add);
         title.addClassName("pulse-title");
         usage.addClassName("pulse-muted");
         add(title, usage, list);
@@ -137,23 +130,5 @@ public class SettingsView extends Div {
         });
         dialog.open();
         name.focus();
-    }
-
-    private void checkNow() {
-        check.setText("Checking…");
-        UI page = UI.getCurrent();
-        monitor.checkNow().whenComplete((summary, failure) -> page.access(() -> {
-            check.setText("Check now");
-            check.setEnabled(true);
-            refresh();
-            if (failure != null) {
-                Ui.error("The check failed, see the log");
-            } else if (summary.isEmpty()) {
-                Notification.show("A check is already running");
-            } else {
-                Notification.show("New posts: " + summary.get().newPosts()
-                        + (summary.get().failedLinks() == 0 ? "" : ", failed links: " + summary.get().failedLinks()));
-            }
-        }));
     }
 }
